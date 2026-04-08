@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P&G Workshop — Hampton University</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f0ede8; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 2rem 1rem; font-family: 'Outfit', sans-serif; }
+
+.ann {
+  background: #0A0A0A;
+  color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  max-width: 680px;
+  width: 100%;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+}
+
+.top-bar { display: flex; height: 6px; }
+.top-bar .b1 { flex: 1; background: #C8922A; }
+.top-bar .b2 { flex: 1; background: #003DA5; }
+.top-bar .b3 { flex: 1; background: #C8922A; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #003DA5 0%, #001f6b 65%, #0A0A0A 100%);
+  padding: 2.5rem 2.5rem 2.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 50px solid rgba(200,146,42,0.1);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; left: -50px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  border: 35px solid rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.dept-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.pg-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 24px;
+  padding: 5px 14px 5px 5px;
+}
+.pg-icon {
+  width: 28px; height: 28px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: #003DA5;
+}
+.pg-pill-text { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.85); }
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C8922A;
+  margin-bottom: 0.85rem;
+  position: relative;
+}
+.hero-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: 1.1rem;
+  position: relative;
+}
+.hero-headline em { font-style: normal; color: #C8922A; }
+.hero-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.68);
+  line-height: 1.65;
+  max-width: 540px;
+  position: relative;
+}
+
+/* URGENT STRIP */
+.urgent {
+  background: #C8922A;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.urgent-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #0A0A0A;
+  flex-shrink: 0;
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+.urgent-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0A0A0A;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* LOGISTICS */
+.logistics {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-bottom: 1px solid #1A1A1A;
+}
+.logi-cell {
+  padding: 1.2rem 1.6rem;
+  border-right: 1px solid #1A1A1A;
+}
+.logi-cell:last-child { border-right: none; }
+.logi-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C8922A;
+  margin-bottom: 5px;
+}
+.logi-val { font-size: 14px; font-weight: 500; color: #fff; line-height: 1.35; }
+
+/* HBCU HOOK */
+.hbcu-hook {
+  margin: 1.75rem 2rem;
+  border: 1px solid rgba(200,146,42,0.5);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem 1.3rem;
+  position: relative;
+  background: rgba(200,146,42,0.06);
+}
+.hbcu-badge {
+  position: absolute;
+  top: -12px; left: 18px;
+  background: #C8922A;
+  color: #0A0A0A;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+.hbcu-hook p {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.7;
+}
+.hbcu-hook strong { color: #C8922A; font-weight: 600; }
+
+/* SPEAKERS */
+.speakers-section { padding: 0 2rem 1.75rem; }
+.section-eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 1rem;
+}
+.speakers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.speaker-card {
+  background: #111;
+  border: 1px solid #1E1E1E;
+  border-radius: 12px;
+  padding: 1.1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.25s;
+}
+.speaker-card:hover { border-color: #C8922A; }
+.sp-avatar {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #003DA5, #0050cc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: #fff;
+  flex-shrink: 0;
+  border: 2px solid #C8922A;
+}
+.sp-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+.sp-title { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.4; margin-bottom: 6px; }
+.sp-school {
+  display: inline-block;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: #C8922A;
+  background: rgba(200,146,42,0.1);
+  border: 1px solid rgba(200,146,42,0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ABOUT */
+.about { padding: 0 2rem 1.5rem; }
+.about p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.about p:last-child { margin-bottom: 0; }
+.about strong { color: #fff; font-weight: 600; }
+.about em { color: #C8922A; font-style: normal; font-weight: 500; }
+
+/* WHAT YOU GET */
+.wyg { padding: 0 2rem 1.75rem; }
+.wyg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wyg-item {
+  background: #111;
+  border: 1px solid #1E1E1E;
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.wyg-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #003DA5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #fff;
+  flex-shrink: 0; margin-top: 2px;
+}
+.wyg-text { font-size: 12.5px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.wyg-text strong { color: #fff; font-weight: 600; display: block; font-size: 13px; margin-bottom: 2px; }
+
+/* BRING */
+.bring {
+  margin: 0 2rem 1.75rem;
+  background: #111;
+  border: 1px solid #1E1E1E;
+  border-radius: 12px;
+  padding: 1.3rem 1.5rem;
+}
+.bring-title {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 1rem;
+}
+.bring-items { display: flex; flex-direction: column; gap: 11px; }
+.bring-item { display: flex; align-items: flex-start; gap: 12px; }
+.bring-check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #003DA5;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.check-mark {
+  width: 7px; height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translateY(-1px);
+}
+.bring-text { font-size: 13.5px; color: rgba(255,255,255,0.72); line-height: 1.5; }
+.bring-text strong { color: #fff; font-weight: 600; }
+
+/* CTA */
+.cta-block {
+  margin: 0 2rem 2.25rem;
+  background: linear-gradient(135deg, #003DA5 0%, #001f6b 100%);
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  text-align: center;
+  border: 1px solid rgba(200,146,42,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.cta-block::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  border: 25px solid rgba(200,146,42,0.1);
+  pointer-events: none;
+}
+.cta-tag {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 10px;
+}
+.cta-main {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.cta-main em { font-style: normal; color: #C8922A; }
+.cta-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em;
+}
+
+.bottom-bar { display: flex; height: 5px; }
+.bottom-bar .b1 { flex: 1; background: #003DA5; }
+.bottom-bar .b2 { flex: 1; background: #C8922A; }
+.bottom-bar .b3 { flex: 1; background: #003DA5; }
+</style>
+</head>
+<body>
+<div class="ann">
+  <div class="top-bar"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+  <div class="hero">
+    <div class="hero-top">
+      <div class="dept-tag">Hampton University · Marketing Department</div>
+      <div class="pg-pill">
+        <div class="pg-icon">P&G</div>
+        <span class="pg-pill-text">Procter & Gamble</span>
+      </div>
+    </div>
+    <div class="hero-eyebrow">Exclusive Career Workshop · April 10, 2026</div>
+    <div class="hero-headline">They Know the<br><em>Algorithm.</em><br>Now So Will You.</div>
+    <div class="hero-sub">HBCU graduates and P&G executives are coming to Hampton University to give you the inside knowledge most job seekers never get: exactly how to get your resume past the application portal and into the right hands.</div>
+  </div>
+
+  <div class="urgent">
+    <div class="urgent-dot"></div>
+    <div class="urgent-text">No offer yet? You cannot afford to miss this!</div>
+  </div>
+
+  <div class="logistics">
+    <div class="logi-cell"><div class="logi-label">Date</div><div class="logi-val">Friday, April 10, 2026</div></div>
+    <div class="logi-cell"><div class="logi-label">Time</div><div class="logi-val">4:00 PM</div></div>
+    <div class="logi-cell"><div class="logi-label">Location</div><div class="logi-val">Buckman Hall, Room 101</div></div>
+  </div>
+
+  <div class="hbcu-hook">
+    <div class="hbcu-badge">Why This Workshop Hits Different</div>
+    <p>This is <strong>not a generic career talk.</strong> This is a highly practical, hands-on workshop led by <strong>HBCU graduates from P&G</strong> who have been exactly where you are. They know how the algorithm works — the keywords, the formatting, the entire system — and they're coming back to hand Hampton seniors <strong>the cheat code most job seekers never get.</strong> They truly get it, and that changes everything.</p>
+  </div>
+
+  <div class="speakers-section">
+    <div class="section-eyebrow">Your Workshop Leaders</div>
+    <div class="speakers-grid">
+      <div class="speaker-card">
+        <div class="sp-avatar">KQ</div>
+        <div>
+          <div class="sp-name">Keri Quillin</div>
+          <div class="sp-title">Brand Manager<br>Procter & Gamble</div>
+          <div class="sp-school">Hampton University Alum</div>
+        </div>
+      </div>
+      <div class="speaker-card">
+        <div class="sp-avatar">KR</div>
+        <div>
+          <div class="sp-name">Kennedy Reid</div>
+          <div class="sp-title">Senior HR Manager<br>Procter & Gamble</div>
+          <div class="sp-school">NC A&T University Alum</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about">
+    <p>Keri and Kennedy are coming to campus to teach graduating seniors exactly what company application portal algorithms look for. They will break down the <em>specific keywords and formatting</em> that get resumes flagged as strong matches and forwarded to the right decision-makers, instead of being filtered out before a human ever sees them.</p>
+    <p>This is insider knowledge that most candidates never access. Along with resume portal strategy, they will also cover <strong>assessment prep, interview guidance,</strong> and share real examples of what meaningful Day 1 work looks like at P&G. You'll also learn how to <strong>opt into the P&G talent pool</strong> to stay informed and apply to roles that are currently posted.</p>
+  </div>
+
+  <div class="wyg">
+    <div class="section-eyebrow">What You'll Walk Away With</div>
+    <div class="wyg-grid">
+      <div class="wyg-item">
+        <div class="wyg-num">1</div>
+        <div class="wyg-text"><strong>Resume portal strategy</strong>Keywords & formatting the algorithm rewards</div>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">2</div>
+        <div class="wyg-text"><strong>Hands-on resume guidance</strong>Real-time feedback on your actual resume</div>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">3</div>
+        <div class="wyg-text"><strong>Assessment & interview prep</strong>Ready for every step of the P&G process</div>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">4</div>
+        <div class="wyg-text"><strong>P&G Talent Pool access</strong>Opt in & apply to roles currently posted</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bring">
+    <div class="bring-title">Come Ready! Bring All Three</div>
+    <div class="bring-items">
+      <div class="bring-item">
+        <div class="bring-check"><div class="check-mark"></div></div>
+        <div class="bring-text"><strong>Professional attire —</strong> dress as if you're walking into the interview itself</div>
+      </div>
+      <div class="bring-item">
+        <div class="bring-check"><div class="check-mark"></div></div>
+        <div class="bring-text"><strong>Your laptop —</strong> with the most current version of your resume ready to edit on the spot</div>
+      </div>
+      <div class="bring-item">
+        <div class="bring-check"><div class="check-mark"></div></div>
+        <div class="bring-text"><strong>Your cover letter(s) —</strong> tailored to the P&G role(s) you're targeting</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <div class="cta-tag">May 2026 Graduating Seniors — This Message Is For You</div>
+    <div class="cta-main">No offer yet?<br>You need to be in <em>this room.</em></div>
+    <div class="cta-sub">Friday · April 10, 2026 · 4:00 PM · Buckman Hall, Room 101</div>
+  </div>
+
+  <div class="bottom-bar"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+</div>
+</body>
+</html>
